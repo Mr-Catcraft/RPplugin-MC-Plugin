@@ -1,31 +1,47 @@
 name: RPPlugin
-version: '1.0.0'
-main: core.RPPlugin.RPPlugin
+version: '1.1.0'
+main: dev.mrcatcraft.RPPlugins
 api-version: '1.16'
-authors: [Mr_Catcraft]
-description: A roleplay plugin with commands /me, /do, /roll, /try, /whisper, /yell, /emote and /rp help.
+author: Mr_Catcraft
+description: A roleplay plugin with commands /me, /do, /roll, /try, /whisper, /yell, /emote and /rp help|reload.
+
 commands:
   me:
     description: Describe an action in the third person.
     usage: /me <action>
+    permission: rpplugin.use
   do:
     description: Describe an action or event happening nearby.
     usage: /do <action>
+    permission: rpplugin.use
   roll:
     description: Roll a random number or dice.
     usage: /roll <number> or /roll <min>-<max> or /roll <amount>d<sides>[+/-<modifier>]
+    permission: rpplugin.use
   try:
     description: Attempt an action with a configurable chance of success.
     usage: /try <action>
+    permission: rpplugin.use
   whisper:
     description: Send a message with a short distance.
     usage: /whisper <message>
+    permission: rpplugin.use
   yell:
     description: Send a message with a long distance.
     usage: /yell <message>
+    permission: rpplugin.use
   emote:
     description: Perform an emote.
     usage: /emote <emote> [target]
+    permission: rpplugin.use
   rp:
-    description: Show help for RP commands.
-    usage: /rp help
+    description: Show help or reload configuration for RP commands.
+    usage: /rp <help|reload>
+
+permissions:
+  rpplugin.use:
+    description: Allows using roleplay commands.
+    default: true
+  rpplugin.reload:
+    description: Allows reloading RPPlugin configuration.
+    default: op
